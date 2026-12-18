@@ -3,7 +3,7 @@ import { ArrowUpRight, Award, Github } from 'lucide-react';
 import { earlier, person, projects } from '../content';
 import { gsap, useGSAP } from '../lib/motion';
 
-function BrowserFrame({ image, imageSm, url, title }) {
+function BrowserFrame({ image, imageSm, imageWidth = 1600, url, title }) {
   return (
     <div className="overflow-hidden rounded-xl border border-rule-strong bg-paper">
       <div className="flex items-center gap-3 border-b border-rule px-3.5 py-2.5" aria-hidden="true">
@@ -17,7 +17,7 @@ function BrowserFrame({ image, imageSm, url, title }) {
       <div className="aspect-[1600/780] overflow-hidden">
         <img
           src={image}
-          srcSet={`${imageSm} 800w, ${image} 1600w`}
+          srcSet={`${imageSm} 800w, ${image} ${imageWidth}w`}
           sizes="(min-width: 1024px) 50vw, 100vw"
           width="1600"
           height="780"
@@ -32,16 +32,17 @@ function BrowserFrame({ image, imageSm, url, title }) {
   );
 }
 
-function ProjectLinks({ links }) {
+function ProjectLinks({ links, note }) {
   if (!links.length) return null;
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2">
+    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
       {links.map((l) => (
         <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1 font-medium text-ink">
           {l.label} <ArrowUpRight className="size-4" strokeWidth={1.75} />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       ))}
+      {note && <span className="text-[0.8rem] text-muted">{note}</span>}
     </div>
   );
 }
@@ -90,7 +91,7 @@ export default function Work() {
             Selected work
           </h2>
           <p className="max-w-[28rem] text-graphite">
-            Three builds, each with the numbers it moved and one decision I’d make again.
+            Four builds, with the numbers behind each one and the decisions I’d make again.
           </p>
         </div>
 
@@ -142,12 +143,13 @@ export default function Work() {
 
                   <div className="mt-auto space-y-4">
                     <p className="mono text-muted">{p.stack.join('  /  ')}</p>
-                    <ProjectLinks links={p.links} />
+                    <ProjectLinks links={p.links} note={p.linkNote} />
                   </div>
                 </div>
 
                 <div className="order-first lg:order-none lg:col-span-7 lg:self-center">
-                  <BrowserFrame image={p.image} imageSm={p.imageSm} url={p.url} title={p.title} />
+                  <BrowserFrame image={p.image} imageSm={p.imageSm} imageWidth={p.imageWidth} url={p.url} title={p.title} />
+                  {p.imageCredit && <p className="mt-2 text-right text-[0.75rem] text-muted">{p.imageCredit}</p>}
                 </div>
 
                 <div data-shade aria-hidden="true" className="pointer-events-none absolute inset-0 bg-paper opacity-0" />
