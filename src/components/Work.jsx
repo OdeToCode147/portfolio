@@ -3,7 +3,7 @@ import { ArrowUpRight, Award, Github } from 'lucide-react';
 import { earlier, person, projects } from '../content';
 import { gsap, useGSAP } from '../lib/motion';
 
-function BrowserFrame({ image, imageSm, imageWidth = 1600, url, title }) {
+function BrowserFrame({ image, imageSm, url, title }) {
   return (
     <div className="overflow-hidden rounded-xl border border-rule-strong bg-paper">
       <div className="flex items-center gap-3 border-b border-rule px-3.5 py-2.5" aria-hidden="true">
@@ -17,7 +17,7 @@ function BrowserFrame({ image, imageSm, imageWidth = 1600, url, title }) {
       <div className="aspect-[1600/780] overflow-hidden">
         <img
           src={image}
-          srcSet={`${imageSm} 800w, ${image} ${imageWidth}w`}
+          srcSet={`${imageSm} 800w, ${image} 1600w`}
           sizes="(min-width: 1024px) 50vw, 100vw"
           width="1600"
           height="780"
@@ -148,7 +148,7 @@ export default function Work() {
                 </div>
 
                 <div className="order-first lg:order-none lg:col-span-7 lg:self-center">
-                  <BrowserFrame image={p.image} imageSm={p.imageSm} imageWidth={p.imageWidth} url={p.url} title={p.title} />
+                  <BrowserFrame image={p.image} imageSm={p.imageSm} url={p.url} title={p.title} />
                   {p.imageCredit && <p className="mt-2 text-right text-[0.75rem] text-muted">{p.imageCredit}</p>}
                 </div>
 

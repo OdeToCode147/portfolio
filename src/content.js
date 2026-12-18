@@ -77,7 +77,7 @@ export const projects = [
     title: 'Hikewise AI',
     kind: 'AI trail agent · personal project, Dec 2026',
     summary:
-      'Ask about a walk in Victoria and an AI agent answers from official fire, map and park data, with its sources shown. It covers 194 walks matched with 2,516 fire shapes.',
+      'Ask an AI agent about 194 Victorian walks and get answers with official sources, or replay the fires that crossed each one, from 2,516 mapped fire shapes.',
     role: 'Solo rebuild of my team’s capstone from an empty repository. I designed, built and tested it end to end, with Claude Code as a tool along the way.',
     outcomes: [
       { value: '88/90', label: 'evaluation runs correct: 30 questions, asked three times each' },
@@ -89,7 +89,6 @@ export const projects = [
     stack: ['React', 'Django', 'PostGIS', 'pgvector', 'Claude', 'Docker'],
     image: hikewiseAi,
     imageSm: hikewiseAiSm,
-    imageWidth: 1416,
     imageCredit: 'Map © Mapbox © OpenStreetMap',
     url: 'hikewise-2t8r.onrender.com',
     links: [
